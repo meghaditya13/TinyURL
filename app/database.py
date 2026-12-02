@@ -5,11 +5,11 @@ from sqlalchemy.orm import sessionmaker, DeclarativeBase
 class Settings(BaseSettings):
 	database_url : str
 	base_url : str = "http://127.0.0.1:8000"
-	model_config = SettingsConfigDict(env_file = ".env")
+	model_config = SettingsConfigDict(env_file = ".env", extra="allow")
 
 settings = Settings()
 
-engine = create_engine(url = settings.database_url) # create engine
+engine = create_engine(url = settings.database_url, pool_pre_ping=True, pool_size=3, max_overflow=2) # create engine
 
 SessionLocal = sessionmaker(bind = engine, autoflush = False) # create session factory
 
